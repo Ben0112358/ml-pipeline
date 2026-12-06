@@ -81,6 +81,8 @@ docker run --rm -it \
 
 Replace `<project_name>` with the name of your ML project (e.g., `dummy_project`) and `<mode>` with either `dev` or `prod`.
 
+The project name selects the Docker Compose file each stage starts: `ml-data`, `ml-training`, `ml-serving`, and `ml-ui` each run `docker-compose.<project_name>.yaml` from the top level of their repo (for example `docker-compose.dummy_project.yaml`). That file must exist in all four sub-repos; if one is missing, that stage fails and the run stops.
+
 ---
 
 ## Modes: `dev` and `prod`
