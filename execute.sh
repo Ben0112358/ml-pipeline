@@ -4,7 +4,7 @@ set -euo pipefail
 source ./utils.sh
 trap cleanup EXIT
 
-if [[ -z "$ML_HOMELAB_ROOT" ]]; then
+if [[ -z "${ML_HOMELAB_ROOT:-}" ]]; then
 	echo "Error: ML_HOMELAB_ROOT is not set. Exiting."
 	exit 1
 fi
