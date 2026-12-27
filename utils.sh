@@ -20,6 +20,11 @@ log() {
 
 log_safe() {
 	set +e
+	# The EXIT trap can run before PIPELINE_LOG_FILE_PATH is set.
+	# log() prints the row, but appending to an unset path fails under set -u.
+	if [[ -z "${PIPELINE_LOG_FILE_PATH:-}" ]]; then
+		local PIPELINE_LOG_FILE_PATH=/dev/null
+	fi
 	log "$1" "$2"
 	set -e
 }
